@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dcvqobwpq2hom"]
+
+[ext_resource type="Texture2D" uid="uid://bomim4dc8jk50" path="res://imagens/icon.svg" id="1_htcy5"]
+[ext_resource type="Script" uid="uid://bo6ubao3et0sn" path="res://scripts/caixa.gd" id="1_tpuep"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_htcy5"]
+size = Vector2(31, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tpuep"]
+size = Vector2(29, 28.5)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+visibility_layer = 3
+collision_layer = 2
+script = ExtResource("1_tpuep")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.9999962, 0.9999962)
+scale = Vector2(0.2578125, 0.2578125)
+texture = ExtResource("1_htcy5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, 0.5)
+shape = SubResource("RectangleShape2D_htcy5")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_tpuep")
